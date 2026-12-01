@@ -16,9 +16,10 @@ public class ArmTester extends LinearOpMode{ //Tester class build for FTC Dashbo
     private Servo base;
     private Servo arm1;
     private Servo arm2;
-    private Servo arm3;
+    private Servo claw;
 
     @Override
     public void runOpMode() throws InterruptedException {
+
     }
 }
