@@ -13,7 +13,7 @@ public class ArmTester extends LinearOpMode{ //Tester class build for FTC Dashbo
     public static double CLAW_POS;
 
 
-    private Servo base;
+    public Servo base;
     private Servo arm1;
     private Servo arm2;
     private Servo claw;

@@ -1,31 +1,31 @@
+
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Rotation {
 
-    Servo servo;
-    double current = 0;
-    double target = 0.8;
-    double speed = 0.005;//How much ticks it moves each loop
+    private Servo servo;
 
-    public Rotation(Servo servo){
+    private double current;
+    private double speed = 0.005; // Position increment per loop
+
+    public Rotation(Servo servo) {
         this.servo = servo;
         this.current = servo.getPosition();
-        this.target = current;
-    }
-    public void setTarget(double target) {
-        this.target = Math.max(0.0, Math.min(1.0, target));
     }
 
-    public void update(){
-        if(current<target){
-            current += speed;
-        } else if(current>target){
-            current -= speed;
+    public void Rotate(double pose) {
+
+        // Keep target within servo range
+        pose = Math.max(0.0, Math.min(1.0, pose));
+
+        // Gradually approach target position
+        if (current < pose) {
+            current = Math.min(current + speed, pose);
+        } else if (current > pose) {
+            current = Math.max(current - speed, pose);
         }
-
-        current = Math.max(0.0, Math.min(1.0, current));
         servo.setPosition(current);
     }
 }
